@@ -2220,3 +2220,21 @@ a {
     width: 100%;
   }
 }
+
+/* Additional Fake Forms examples. Email rendering uses the canonical table markup. */
+.module[data-module="hero-fakeform-four-buttons"] .module__inner.ff-gray { background: #FFFFFF; }
+.ff-gray a:nth-child(1) { background: #A19B9B; color: #242424; }
+.ff-gray a:nth-child(2) { background: #757575; color: #FFFFFF; }
+.ff-gray a:nth-child(3) { background: #504D4D; color: #FFFFFF; }
+.ff-gray a:nth-child(4) { background: #333333; color: #FFFFFF; }
+.ff-postcode { background: #F5F200; text-align: center; }
+.ff-postcode .module__title { margin-bottom: 24px; }
+.ff-postcode p { margin: 0 0 12px; }
+.ff-postcode .ff-entry { display: block; width: fit-content; margin: 0 auto 12px; padding: 10px 20px; border: 1px solid #333333; border-radius: 7px; color: #333333; text-decoration: none; font-size: 16px; }
+.ff-postcode-heading .ff-entry { background: #FFFFFF; }
+.ff-property { background: #74FFDF; }
+.ff-property-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.ff-property-grid img { display: block; width: 100%; height: auto; }
+@media (max-width: 620px) {
+  .ff-property-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

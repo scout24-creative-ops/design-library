@@ -115,11 +115,11 @@ let browser;
         }
       }
     }
-    assert.equal(checked.size,72);
+    assert.equal(checked.size,75);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   }
   assert.deepEqual(errors,[]);
   fs.mkdirSync('browser-review',{recursive:true});
   fs.writeFileSync('browser-review/module-layouts.json',JSON.stringify(rows,null,2));
-  console.log(`Checked ${rows.length} module checks, including all 72 modules at original size in wide and narrow Library windows.`);
+  console.log(`Checked ${rows.length} module checks, including all 75 modules at original size in wide and narrow Library windows.`);
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{await browser?.close()});

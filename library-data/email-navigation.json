@@ -39,7 +39,9 @@
       "kind": "emailModules",
       "modules": [
         "hero-image-textbox-cta-center",
-        "hero-fakeform-four-buttons"
+        "hero-fakeform-four-buttons",
+        "hero-fakeform-postcode",
+        "hero-fakeform-property-tiles"
       ]
     },
     {
