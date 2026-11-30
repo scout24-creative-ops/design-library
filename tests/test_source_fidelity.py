@@ -69,7 +69,7 @@ class ContentfulDesignLibrarySyncTest(unittest.TestCase):
         manifest=json.loads(outputs['manifest.json'])
         self.assertEqual({'name','sections','moduleCounts','buildDigest'},set(manifest))
         self.assertEqual(64,len(manifest['buildDigest']))
-        self.assertEqual({'email':38,'lp':34},manifest['moduleCounts'])
+        self.assertEqual({'email':39,'lp':34},manifest['moduleCounts'])
         data=json.loads(outputs['content-data.js'].split(sync.MARKER,1)[1].strip().removesuffix(';'))
         self.assertEqual(data['lpStylesheets'],lp.PUBLIC_STYLESHEETS)
         self.assertEqual(data['lpModuleStylesheets'],lp.MODULE_STYLESHEETS)

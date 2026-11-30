@@ -38,7 +38,8 @@
       "label": "Fake Forms",
       "kind": "emailModules",
       "modules": [
-        "hero-image-textbox-cta-center"
+        "hero-image-textbox-cta-center",
+        "hero-fakeform-four-buttons"
       ]
     },
     {
