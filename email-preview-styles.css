@@ -2200,13 +2200,6 @@ a {
   overflow-wrap: anywhere;
 }
 
-.fakeform-four-buttons__choices .button-filled-default:first-child,
-.fakeform-four-buttons__choices .button-filled-default:last-child {
-  font-size: 17px;
-  line-height: 20.4px;
-}
-
-.fakeform-four-buttons__choices .button-filled-default:hover,
 .fakeform-four-buttons__choices .button-filled-default:focus-visible {
   background-color: #4C4C4C;
   color: #FFFFFF;
