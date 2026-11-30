@@ -2197,6 +2197,12 @@ a {
   overflow-wrap: anywhere;
 }
 
+.fakeform-four-buttons__choices .button-filled-default:hover,
+.fakeform-four-buttons__choices .button-filled-default:focus-visible {
+  background-color: #4C4C4C;
+  border-color: #4C4C4C;
+}
+
 @media (max-width: 620px) {
   .module[data-module="hero-fakeform-four-buttons"] .module__inner {
     padding-top: var(--space-40);
