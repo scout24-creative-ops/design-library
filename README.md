@@ -83,9 +83,7 @@ werden weder LP- noch Token-Quellen gelesen.
 
 Für reine UI-Änderungen genügt anschließend `python3 scripts/sync_design_library_sources.py --refresh-manifest`. Das aktualisiert den Fingerabdruck ohne Zugriff auf Quellrepos; es ersetzt keinen Modul-/Token-Quellvergleich.
 
-Änderungen werden in **diesem Repo** als PR geprüft und gemerged. Danach liefert
-GitHub Pages denselben Stand aus. Es ist kein weiterer Veröffentlichungs-PR in
-einem anderen Repo nötig. Der Build-Fingerabdruck im öffentlichen Manifest
+Kleine und beauftragte Änderungen werden in **diesem Repo** geprüft und direkt nach `main` übernommen. Ein PR ist nicht erforderlich. GitHub Pages liefert `main` aus; die tatsächlich veröffentlichte Version anschließend prüfen. Es gibt keinen zusätzlichen Veröffentlichungsschritt in einem anderen Repo. Der Build-Fingerabdruck im öffentlichen Manifest
 beschreibt die darstellungsrelevanten Dateien; er enthält keine privaten Quellpfade.
 
 ## Prüfen und lokal ansehen

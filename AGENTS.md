@@ -27,12 +27,12 @@ Module nicht manuell korrigieren, sondern in ihrem zuständigen Builder-Repo.
 2. Bei Modul-/Token-Änderungen `scripts/sync_design_library_sources.py` ausführen.
    Bei reinen UI-Änderungen genügt `--refresh-manifest` ohne Quell-Checkouts.
 3. Drift-Prüfung `--check`, Python-Tests und `node tests/test_library_routes.cjs`.
-4. Änderungen in diesem Repo als PR reviewen. Kein automatischer Merge.
-5. Nach Merge die tatsächlich veröffentlichte Library prüfen.
+4. Beauftragte und geprüfte Library-Änderungen direkt nach `main` übernehmen; kein Pflicht-PR. Vorher aktuellen Stand prüfen, bei Konflikten oder Prüfungsfehlern nicht pushen. Nur Inhalte einchecken, die für diese öffentliche Library freigegeben sind.
+5. Den Remote-Commit und die tatsächlich veröffentlichte Library prüfen.
 
 Die CI prüft den vorhandenen Snapshot ohne Zugriff auf private Repos. Vollständige
 Quelltreue nur bei tatsächlich vorhandenen drei Quell-Checkouts behaupten. Ein
-lokaler Dateistand oder PR ist kein Nachweis einer erfolgten Veröffentlichung.
+lokaler Dateistand oder Commit ist kein Nachweis einer erfolgten Veröffentlichung.
 
 `--email-only` erhält alle LP- und Token-Inhalte und darf weder LP- noch
 Design-System-Quellen benötigen. Das Manifest enthält nur Bereiche, Modulzahlen
