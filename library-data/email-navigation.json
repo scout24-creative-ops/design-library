@@ -43,7 +43,10 @@
         "hero-fakeform-postcode",
         "fakeform-postcode-no-headline",
         "hero-fakeform-property-tiles"
-      ]
+      ],
+      "drafts": {
+        "property-tiles": "Immobilientypen: drei Entwurfsvarianten"
+      }
     },
     {
       "id": "teaser",

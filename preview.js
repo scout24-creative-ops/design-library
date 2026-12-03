@@ -49,7 +49,8 @@ function emailMarkup() {
     return `<section class="module"><div class="module__inner"><a class="${moduleName}" href="#">${variants[moduleName]}</a></div></section>`;
   }
   for (const item of data.sections.email.items) {
-    if (!(item.modules || []).includes(moduleName) && moduleName !== 'servicetiles') continue;
+    if (!(item.modules || []).includes(moduleName) &&
+        !Object.hasOwn(item.drafts || {}, moduleName) && moduleName !== 'servicetiles') continue;
     const template = document.createElement('template'); template.innerHTML = item.libraryHtml || '';
     const node = Array.from(template.content.querySelectorAll('[data-email-preview-module]'))
       .find(node => node.dataset.emailPreviewModule === moduleName);

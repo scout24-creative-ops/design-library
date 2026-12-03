@@ -1,4 +1,5 @@
 """Approved email-preview generation shared by the unified Design Library."""
+from html import escape
 from pathlib import Path
 import json
 import re
@@ -119,6 +120,23 @@ def build_email_library_html(item: dict[str, Any], email_modules: dict[str, str]
                 ]
             )
         )
+
+    for draft_id, title in item.get("drafts", {}).items():
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", draft_id) or draft_id in email_modules:
+            fail(f"Ungültige oder bereits verwendete Entwurfs-ID: {draft_id}")
+        source = EMAIL_MODULES_DIR / "drafts" / draft_id / "preview.html"
+        draft_markup = indent_block(strip_email_runtime(read_text(source), source), "        ")
+        rows.append("\n".join([
+            '  <div class="test-module-row email-draft-row">',
+            f'    <h3>{escape(title)}</h3>',
+            '    <p class="email-draft-status">Entwurf · noch nicht im E-Mail Builder verfügbar</p>',
+            '    <div class="test-module-frame">',
+            f'      <div class="test-email-preview" data-email-preview-module="{draft_id}">',
+            draft_markup,
+            '      </div>',
+            '    </div>',
+            '  </div>',
+        ]))
 
     return "\n".join(
         [

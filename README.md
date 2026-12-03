@@ -61,6 +61,14 @@ und Hover-Tokens bleiben in der zentralen Quelle erhalten und werden hier nicht
 als zusätzliche Farbauswahl gezeigt. Welche Palette an einem bestimmten Slot
 einsetzbar ist, bestimmt weiterhin der jeweilige Modulvertrag.
 
+## E-Mail-Entwürfe
+
+Nur für die öffentliche Vorschau freigegebene Entwürfe werden in der E-Mail-
+Navigation als `drafts` eingetragen. Ihre Quelle liegt in
+`email-builder/modules/drafts/<id>/preview.html`. Sie erhalten ein Entwurfslabel
+und keinen Kopierbutton. Sie ändern weder den Modulbestand im E-Mail Builder
+noch Iterable; die Modulzahlen des Manifests zählen sie nicht mit.
+
 ## Aktualisieren
 
 Die drei Quellrepos müssen als lesbare Checkouts vorliegen. Standardmäßig werden

@@ -1951,3 +1951,16 @@ body {
 .ft-viewport-host { min-width:0; width:100%; overflow-x:auto; overflow-y:hidden; }
 .ft-preview-canvas { position:relative; flex-shrink:0; overflow:hidden; }
 .ft-preview-canvas iframe { position:absolute; top:0; display:block; max-width:none; border:0; }
+
+.ft-email-library .email-draft-row > h3,
+.ft-email-library .email-draft-status {
+  margin: 0;
+}
+
+.ft-email-library .email-draft-status {
+  justify-self: start;
+  padding: 4px 12px;
+  border: 1px solid #d5d9dc;
+  border-radius: 999px;
+  font-size: 13px;
+}
