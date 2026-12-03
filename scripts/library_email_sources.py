@@ -146,6 +146,35 @@ def build_email_library_html(item: dict[str, Any], email_modules: dict[str, str]
         ]
     )
 
+def build_email_collection_html(item: dict[str, Any], modules: dict[str, str], all_drafts: set[str]) -> str:
+    rows = []
+    found = set()
+    for entry in item["entries"]:
+        ref = entry["ref"]
+        if ref in found or ref not in modules and ref not in all_drafts:
+            fail(f"Ungültige Referenz in der E-Mail-Übersicht: {ref}")
+        found.add(ref)
+        description = entry.get("description")
+        lines = [
+            '  <div class="test-module-row email-draft-row">',
+            f'    <h3>{escape(entry["label"])}</h3>',
+        ]
+        if ref in all_drafts:
+            lines.append('    <p class="email-draft-status">Entwurf · noch nicht im E-Mail Builder verfügbar</p>')
+        if description:
+            lines.append(f'    <p class="email-collection-description">{escape(description)}</p>')
+        lines += [
+            '    <div class="test-module-frame">',
+            f'      <div class="test-email-preview" data-email-preview-module="{escape(ref)}">',
+        ]
+        if ref in item.get("drafts", {}):
+            source = EMAIL_MODULES_DIR / "drafts" / ref / "preview.html"
+            lines.append(indent_block(strip_email_runtime(read_text(source), source), "        "))
+        lines += ["      </div>", "    </div>", "  </div>"]
+        rows.append("\n".join(lines))
+    return "\n".join([f'<section class="test-section" id="email-{escape(item["id"])}">', *rows, "</section>"])
+
+
 def build_service_products_library_html(item: dict[str, Any], email_modules: dict[str, str]) -> str:
     module_name = "servicetiles"
     module_html = email_modules.get(module_name)

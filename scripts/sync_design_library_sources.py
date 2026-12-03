@@ -26,7 +26,11 @@ def generate(email_dir, lp_dir, email_only=False, design_system_dir=DEFAULT_DESI
     modules = email.build_email_modules_map()
     navigation = json.loads((ROOT / 'library-data/email-navigation.json').read_text())
     navigation['label'] = 'E-Mail'
+    draft_ids = {key for item in navigation['items'] for key in item.get('drafts', {})}
     for item in navigation['items']:
+        if item['kind'] == 'emailCollection':
+            item['libraryHtml'] = email.build_email_collection_html(item, modules, draft_ids)
+            continue
         builder = email.build_service_products_library_html if item['kind'] == 'serviceProducts' else email.build_email_library_html
         item['libraryHtml'] = builder(item, modules)
     selected = {m for item in navigation['items'] for m in item.get('modules', [])}

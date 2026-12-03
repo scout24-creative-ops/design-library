@@ -153,6 +153,72 @@ window.designLibraryData = {
             "footer"
           ],
           "libraryHtml": "<section class=\"test-section\" id=\"email-footer\">\n  <div class=\"test-module-row\">\n    <div class=\"module-copy\" data-module=\"footer\">\n      <button class=\"module-copy__button\" type=\"button\" aria-label=\"footer kopieren\" title=\"footer kopieren\">\n        <svg class=\"module-copy__icon module-copy__icon--default\" viewBox=\"0 0 24 24\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\" ry=\"2\"></rect><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"></path></svg>\n        <span class=\"module-copy__icon--success\" aria-hidden=\"true\"></span>\n      </button>\n    </div>\n    <div class=\"test-module-frame\">\n      <div class=\"test-email-preview\" data-email-preview-module=\"footer\">\n        <!-- MODULE: footer | SNIPPET: emb_footer_marketing -->\n        <footer class=\"module theme-white\" data-module=\"footer\" data-snippet=\"emb_footer_marketing\">\n          <div class=\"module__inner module__inner--compact\">\n            <div class=\"footer-marketing\">\n              <p class=\"footer-marketing__headline\">Kostenlose App herunterladen</p>\n              <div class=\"footer-marketing__badges\">\n                <a class=\"footer-badge\" href=\"https://itunes.apple.com/de/app/immobilienscout24/id342157367?mt=8\" target=\"_blank\" rel=\"noreferrer\" data-token-attr-href=\"links.app_store\">\n                  <img\n                    class=\"footer-badge__image\"\n                    src=\"https://d15k2d11r6t6rl.cloudfront.net/pub/bfra/tgru1zsx/i36/uhu/m14/d1284a48-db27-4f3b-a434-ab9a625d0dd4.png\"\n                    data-token-attr-src=\"assets.app_store_badge\"\n                    alt=\"Download on the App Store\"\n                    width=\"115\"\n                    height=\"37\"\n                  />\n                </a>\n                <a class=\"footer-badge\" href=\"https://play.google.com/store/apps/details?id=de.is24.android&hl=de\" target=\"_blank\" rel=\"noreferrer\" data-token-attr-href=\"links.google_play\">\n                  <img\n                    class=\"footer-badge__image\"\n                    src=\"https://d15k2d11r6t6rl.cloudfront.net/pub/bfra/tgru1zsx/nrd/s3d/49k/b78e3fcd-6303-429c-a29d-691d73c0d01d.png\"\n                    data-token-attr-src=\"assets.google_play_badge\"\n                    alt=\"Get it on Google Play\"\n                    width=\"130\"\n                    height=\"37\"\n                  />\n                </a>\n              </div>\n              <div class=\"footer-marketing__copy\">\n                <p class=\"footer-marketing__text\">ImmoScout24 informiert ueber Aktuelles aus der Immobilienwelt. Wenn kein Interesse mehr besteht, ist es moeglich, sich <a href=\"#\" target=\"_blank\" rel=\"noreferrer\">hier abzumelden</a>. Die Abmeldung betrifft nicht gegebenenfalls bestehende Suchauftragsbenachrichtigungen.</p>\n                <p class=\"footer-marketing__text\">Immobilien Scout GmbH - Ein Unternehmen der Scout24-Gruppe, Invalidenstr. 65, 10557 Berlin · <a class=\"footer-marketing__plain-link\" href=\"https://www.immobilienscout24.de\" target=\"_blank\" rel=\"noreferrer\" data-token-attr-href=\"links.website\" data-token-text=\"links.website_label\">immobilienscout24.de</a> · Geschaeftsfuehrung: Dr. Gesa Crockford, Daniel Hendel · Vorsitzender des Aufsichtsrats: Ralf Weitz · Handelsregister: Amtsgericht Charlottenburg, HRB 69108 · Sitz der Gesellschaft: Berlin · USt-IdNr. DE200269419</p>\n                <p class=\"footer-marketing__links\">\n                  <a href=\"https://www.immobilienscout24.de/agb/datenschutz.html\" target=\"_blank\" rel=\"noreferrer\" data-token-attr-href=\"links.privacy\">Datenschutz</a><span class=\"footer-marketing__links-separator\">|</span><a href=\"https://www.immobilienscout24.de/impressum.html\" target=\"_blank\" rel=\"noreferrer\" data-token-attr-href=\"links.imprint\">Impressum</a>\n                </p>\n                <p class=\"footer-marketing__text\">&copy; 1999 - 2026 Immobilien Scout GmbH</p>\n              </div>\n            </div>\n          </div>\n        </footer>\n      </div>\n    </div>\n  </div>\n</section>"
+        },
+        {
+          "id": "content-factory",
+          "label": "Content Factory",
+          "kind": "emailCollection",
+          "entries": [
+            {
+              "ref": "logo-centered",
+              "label": "Logo · zentriert"
+            },
+            {
+              "ref": "cf-hero-header",
+              "label": "Universeller Hero-Header",
+              "description": "Eyebrow (optional) · Headline (Pflicht) · Subline (optional). Der Hintergrund wird für den gesamten Hero gewählt."
+            },
+            {
+              "ref": "cf-hero-image",
+              "label": "Bild-Hero",
+              "description": "Bild oder GIF (Pflicht) · Fließtext und ein Button darunter (optional, beide standardmäßig an)."
+            },
+            {
+              "ref": "fakeform-postcode-no-headline",
+              "label": "Aktion · PLZ-Einstieg",
+              "description": "Beispiel mit gelbem Hintergrund. Die Frage bleibt beim Eingabefeld."
+            },
+            {
+              "ref": "hero-fakeform-four-buttons",
+              "label": "Aktion · Textbuttons",
+              "description": "Beide Varianten im selben Modul: einfarbig und in abgestuften Grautönen."
+            },
+            {
+              "ref": "property-tiles",
+              "label": "Aktion · Immobilientypen als Kacheln",
+              "description": "Frage zur Auswahl, z. B. „Welche Immobilie möchten Sie bewerten?“"
+            },
+            {
+              "ref": "property-tiles-2x2",
+              "label": "Aktion · vier illustrierte Kacheln im 2×2-Raster",
+              "description": "Frage zur Auswahl, z. B. „Für welchen Immobilientyp möchten Sie starten?“"
+            },
+            {
+              "ref": "steps-3col",
+              "label": "Steps · drei Schritte nebeneinander",
+              "description": "Die Vorschau zeigt auch den optionalen Button."
+            },
+            {
+              "ref": "benefits-3col",
+              "label": "USP · drei Vorteile nebeneinander",
+              "description": "Die Vorschau zeigt auch den optionalen Button."
+            },
+            {
+              "ref": "cf-signature",
+              "label": "Signatur · ein Snippet für alle Produkte",
+              "description": "Alle Felder am Beispiel: Profilbild, Überschrift, Name, Funktion, Einleitung, Telefon, Servicezeiten, E-Mail und Grußformel. Ausrichtung links oder zentriert."
+            },
+            {
+              "ref": "footer",
+              "label": "Footer"
+            }
+          ],
+          "drafts": {
+            "cf-hero-header": "Universeller Hero-Header",
+            "cf-hero-image": "Bild-Hero",
+            "cf-signature": "Signatur · ein Snippet für alle Produkte"
+          },
+          "libraryHtml": "<section class=\"test-section\" id=\"email-content-factory\">\n  <div class=\"test-module-row email-draft-row\">\n    <h3>Logo · zentriert</h3>\n    <div class=\"test-module-frame\">\n      <div class=\"test-email-preview\" data-email-preview-module=\"logo-centered\">\n      </div>\n    </div>\n  </div>\n  <div class=\"test-module-row email-draft-row\">\n    <h3>Universeller Hero-Header</h3>\n    <p class=\"email-draft-status\">Entwurf · noch nicht im E-Mail Builder verfügbar</p>\n    <p class=\"email-collection-description\">Eyebrow (optional) · Headline (Pflicht) · Subline (optional). Der Hintergrund wird für den gesamten Hero gewählt.</p>\n    <div class=\"test-module-frame\">\n      <div class=\"test-email-preview\" data-email-preview-module=\"cf-hero-header\">\n        <section class=\"module theme-white\" aria-label=\"Hero-Text-Header\">\n          <div class=\"module__inner\" style=\"text-align:center;padding-bottom:24px;\">\n            <p class=\"module__body\" style=\"margin:0 0 8px;font-weight:700;\">Immobilienwissen</p>\n            <h2 class=\"module__title module__title--hero-large\" style=\"margin:0;\">Was ist Ihre Immobilie wert?</h2>\n            <p class=\"module__body\" style=\"margin:12px 0 0;\">Erhalten Sie eine erste Einschätzung für Ihre Immobilie.</p>\n          </div>\n        </section>\n      </div>\n    </div>\n  </div>\n  <div class=\"test-module-row email-draft-row\">\n    <h3>Bild-Hero</h3>\n    <p class=\"email-draft-status\">Entwurf · noch nicht im E-Mail Builder verfügbar</p>\n    <p class=\"email-collection-description\">Bild oder GIF (Pflicht) · Fließtext und ein Button darunter (optional, beide standardmäßig an).</p>\n    <div class=\"test-module-frame\">\n      <div class=\"test-email-preview\" data-email-preview-module=\"cf-hero-image\">\n        <section class=\"module theme-white\" aria-label=\"Bild-Hero\">\n          <div class=\"module__inner\" style=\"padding-top:0;text-align:center;\">\n            <div class=\"media media--hero\">\n              <div class=\"preview-image-placeholder preview-image-placeholder--16x9\" role=\"img\" aria-label=\"Beispiel für einen Bild- oder GIF-Slot\">\n                <div class=\"preview-image-placeholder__text\">\n                  <p class=\"preview-image-placeholder__meta\">Kampagnenbild oder GIF</p>\n                </div>\n              </div>\n            </div>\n            <p class=\"module__body\" style=\"margin:24px 0 0;\">Die Bewertung berücksichtigt unter anderem Lage, Größe und Ausstattung.</p>\n            <div class=\"module__cta-row\" style=\"justify-content:center;margin-top:24px;\">\n              <a class=\"button-filled-brand\" href=\"#\">Bewertung starten</a>\n            </div>\n          </div>\n        </section>\n      </div>\n    </div>\n  </div>\n  <div class=\"test-module-row email-draft-row\">\n    <h3>Aktion · PLZ-Einstieg</h3>\n    <p class=\"email-collection-description\">Beispiel mit gelbem Hintergrund. Die Frage bleibt beim Eingabefeld.</p>\n    <div class=\"test-module-frame\">\n      <div class=\"test-email-preview\" data-email-preview-module=\"fakeform-postcode-no-headline\">\n      </div>\n    </div>\n  </div>\n  <div class=\"test-module-row email-draft-row\">\n    <h3>Aktion · Textbuttons</h3>\n    <p class=\"email-collection-description\">Beide Varianten im selben Modul: einfarbig und in abgestuften Grautönen.</p>\n    <div class=\"test-module-frame\">\n      <div class=\"test-email-preview\" data-email-preview-module=\"hero-fakeform-four-buttons\">\n      </div>\n    </div>\n  </div>\n  <div class=\"test-module-row email-draft-row\">\n    <h3>Aktion · Immobilientypen als Kacheln</h3>\n    <p class=\"email-draft-status\">Entwurf · noch nicht im E-Mail Builder verfügbar</p>\n    <p class=\"email-collection-description\">Frage zur Auswahl, z. B. „Welche Immobilie möchten Sie bewerten?“</p>\n    <div class=\"test-module-frame\">\n      <div class=\"test-email-preview\" data-email-preview-module=\"property-tiles\">\n      </div>\n    </div>\n  </div>\n  <div class=\"test-module-row email-draft-row\">\n    <h3>Aktion · vier illustrierte Kacheln im 2×2-Raster</h3>\n    <p class=\"email-draft-status\">Entwurf · noch nicht im E-Mail Builder verfügbar</p>\n    <p class=\"email-collection-description\">Frage zur Auswahl, z. B. „Für welchen Immobilientyp möchten Sie starten?“</p>\n    <div class=\"test-module-frame\">\n      <div class=\"test-email-preview\" data-email-preview-module=\"property-tiles-2x2\">\n      </div>\n    </div>\n  </div>\n  <div class=\"test-module-row email-draft-row\">\n    <h3>Steps · drei Schritte nebeneinander</h3>\n    <p class=\"email-collection-description\">Die Vorschau zeigt auch den optionalen Button.</p>\n    <div class=\"test-module-frame\">\n      <div class=\"test-email-preview\" data-email-preview-module=\"steps-3col\">\n      </div>\n    </div>\n  </div>\n  <div class=\"test-module-row email-draft-row\">\n    <h3>USP · drei Vorteile nebeneinander</h3>\n    <p class=\"email-collection-description\">Die Vorschau zeigt auch den optionalen Button.</p>\n    <div class=\"test-module-frame\">\n      <div class=\"test-email-preview\" data-email-preview-module=\"benefits-3col\">\n      </div>\n    </div>\n  </div>\n  <div class=\"test-module-row email-draft-row\">\n    <h3>Signatur · ein Snippet für alle Produkte</h3>\n    <p class=\"email-draft-status\">Entwurf · noch nicht im E-Mail Builder verfügbar</p>\n    <p class=\"email-collection-description\">Alle Felder am Beispiel: Profilbild, Überschrift, Name, Funktion, Einleitung, Telefon, Servicezeiten, E-Mail und Grußformel. Ausrichtung links oder zentriert.</p>\n    <div class=\"test-module-frame\">\n      <div class=\"test-email-preview\" data-email-preview-module=\"cf-signature\">\n        <section class=\"module theme-white\" aria-label=\"Einheitliche Signatur mit fiktiven Beispieldaten\">\n          <div class=\"module__inner\" style=\"text-align:center;\">\n            <div class=\"preview-image-placeholder preview-image-placeholder--contact-avatar\" role=\"img\" aria-label=\"Platzhalter: Profilbild\" style=\"margin:0 auto 16px;\">\n              <div class=\"preview-image-placeholder__text\"><p class=\"preview-image-placeholder__meta\">Profilbild</p></div>\n            </div>\n            <h2 class=\"module__title module__title--medium\" style=\"margin:0 0 12px;\">Haben Sie Fragen?</h2>\n            <p class=\"module__body\" style=\"margin:0 0 12px;\"><strong>Anna Beispiel</strong><br>Produktberatung</p>\n            <p class=\"module__body\" style=\"margin:0 0 12px;\">Ich helfe Ihnen gerne bei den nächsten Schritten.</p>\n            <p class=\"contact-phone\" style=\"margin:0 0 4px;\">030 00000000 (Beispiel)</p>\n            <p class=\"module__body\" style=\"margin:0 0 12px;\">Montag bis Freitag, 9 bis 18 Uhr</p>\n            <p class=\"module__body\" style=\"margin:0 0 4px;\">Oder schreiben Sie uns:</p>\n            <p class=\"module__body\" style=\"margin:0;\"><span class=\"contact-link\">anna@example.com</span></p>\n            <p class=\"contact-signoff\" style=\"margin:16px 0 0;\">Viele Grüße<br>Ihr Beratungsteam</p>\n          </div>\n        </section>\n      </div>\n    </div>\n  </div>\n  <div class=\"test-module-row email-draft-row\">\n    <h3>Footer</h3>\n    <div class=\"test-module-frame\">\n      <div class=\"test-email-preview\" data-email-preview-module=\"footer\">\n      </div>\n    </div>\n  </div>\n</section>"
         }
       ]
     },

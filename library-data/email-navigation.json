@@ -137,6 +137,71 @@
       "modules": [
         "footer"
       ]
+    },
+    {
+      "id": "content-factory",
+      "label": "Content Factory",
+      "kind": "emailCollection",
+      "entries": [
+        {
+          "ref": "logo-centered",
+          "label": "Logo · zentriert"
+        },
+        {
+          "ref": "cf-hero-header",
+          "label": "Universeller Hero-Header",
+          "description": "Eyebrow (optional) · Headline (Pflicht) · Subline (optional). Der Hintergrund wird für den gesamten Hero gewählt."
+        },
+        {
+          "ref": "cf-hero-image",
+          "label": "Bild-Hero",
+          "description": "Bild oder GIF (Pflicht) · Fließtext und ein Button darunter (optional, beide standardmäßig an)."
+        },
+        {
+          "ref": "fakeform-postcode-no-headline",
+          "label": "Aktion · PLZ-Einstieg",
+          "description": "Beispiel mit gelbem Hintergrund. Die Frage bleibt beim Eingabefeld."
+        },
+        {
+          "ref": "hero-fakeform-four-buttons",
+          "label": "Aktion · Textbuttons",
+          "description": "Beide Varianten im selben Modul: einfarbig und in abgestuften Grautönen."
+        },
+        {
+          "ref": "property-tiles",
+          "label": "Aktion · Immobilientypen als Kacheln",
+          "description": "Frage zur Auswahl, z. B. „Welche Immobilie möchten Sie bewerten?“"
+        },
+        {
+          "ref": "property-tiles-2x2",
+          "label": "Aktion · vier illustrierte Kacheln im 2×2-Raster",
+          "description": "Frage zur Auswahl, z. B. „Für welchen Immobilientyp möchten Sie starten?“"
+        },
+        {
+          "ref": "steps-3col",
+          "label": "Steps · drei Schritte nebeneinander",
+          "description": "Die Vorschau zeigt auch den optionalen Button."
+        },
+        {
+          "ref": "benefits-3col",
+          "label": "USP · drei Vorteile nebeneinander",
+          "description": "Die Vorschau zeigt auch den optionalen Button."
+        },
+        {
+          "ref": "cf-signature",
+          "label": "Signatur · ein Snippet für alle Produkte",
+          "description": "Alle Felder am Beispiel: Profilbild, Überschrift, Name, Funktion, Einleitung, Telefon, Servicezeiten, E-Mail und Grußformel. Ausrichtung links oder zentriert."
+        },
+        {
+          "ref": "footer",
+          "label": "Footer"
+        }
+      ],
+      "drafts": {
+        "cf-hero-header": "Universeller Hero-Header",
+        "cf-hero-image": "Bild-Hero",
+        "cf-signature": "Signatur · ein Snippet für alle Produkte"
+      }
     }
   ]
 }
