@@ -1966,7 +1966,7 @@ body {
 }
 
 /* Presentation-only catalogue chrome; iframe geometry and email markup stay unchanged. */
-.cf-module-library { max-width: 860px; margin-inline: auto; color: #333333; }
+.cf-module-library { max-width: 860px; margin-inline: auto; color: var(--text); font-family: var(--font-base); }
 .cf-module-library__intro { margin-bottom: 36px; }
 .cf-module-library__intro h2 { margin: 0 0 8px; }
 .cf-module-library__intro p { margin: 0; max-width: 62ch; }
