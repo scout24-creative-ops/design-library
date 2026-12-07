@@ -17,7 +17,7 @@ let browser;
   const errors=[]; page.on('pageerror',e=>errors.push(e.message));
   for (const channel of ['lp','email']) {
     const modules = [...new Set(data.sections[channel].items.flatMap(item=>item.modules || []))];
-    assert.equal(modules.length, channel === 'lp' ? 34 : 38);
+    assert.equal(modules.length, channel === 'lp' ? 34 : 42);
     for (const mode of ['desktop']) {
       const width = data.layout[channel].referenceViewports[mode];
       await page.setViewportSize({width,height:900});
