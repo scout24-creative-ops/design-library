@@ -860,7 +860,7 @@ function hydrateEmailPreviewScopes() {
   contentRoot.querySelectorAll('.test-email-preview').forEach(host => {
     const name = host.dataset.emailPreviewModule || host.closest('[data-email-button]')?.dataset.emailButton;
     if (name) mountPreview(host, {channel:'email', module:name,
-      ...(host.closest('#email-content-factory') ? {view:'cf'} : {})});
+      ...(host.closest('#email-content-factory') ? {view:'cf', rev:'cf-meeting-2'} : {})});
   });
 }
 
