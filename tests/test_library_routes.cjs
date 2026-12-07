@@ -29,6 +29,13 @@ for (const [section,value] of Object.entries(context.window.designLibraryData.se
     count++;
   }
 }
+vm.runInContext(`Object.assign(state, {section:'email',item:'content-factory'}); render();`, context);
+const cfHtml = ids.get('ft-content').innerHTML;
+const cfRefs = context.window.designLibraryData.sections.email.items.find(item => item.id === 'content-factory').entries.map(entry => entry.ref);
+assert.equal(JSON.stringify([...cfHtml.matchAll(/data-email-preview-module="([^"]+)"/g)].map(match => match[1])), JSON.stringify(cfRefs));
+assert.match(cfHtml, /Ein Baukasten, viele Mailings/);
+assert.match(cfHtml, /<details class="cf-module-card__details"><summary>Felder &amp; Varianten/);
+assert.doesNotMatch(cfHtml, /<details[^>]+ open|email-draft-status|email-collection-description/);
 assert.equal(vm.runInContext(`normalizeRoute('email','buttons').item`, context), 'buttons');
 vm.runInContext(`Object.assign(state, {section:'email',item:'buttons'}); render();`, context);
 assert.equal((ids.get('ft-content').innerHTML.match(/class="module-copy"/g)||[]).length, 4);

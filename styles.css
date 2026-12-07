@@ -1965,11 +1965,35 @@ body {
   font-size: 13px;
 }
 
-#email-content-factory .test-module-row + .test-module-row {
-  margin-top: 40px;
+/* Presentation-only catalogue chrome; iframe geometry and email markup stay unchanged. */
+.cf-module-library { max-width: 860px; margin-inline: auto; }
+.cf-module-library__intro { margin-bottom: 36px; }
+.cf-module-library__intro h2 { margin: 0 0 8px; }
+.cf-module-library__intro p { margin: 0; max-width: 62ch; }
+.cf-module-library__intro ol {
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
 }
-#email-content-factory .email-collection-description {
-  margin: 0;
-  color: #676767;
-  font-size: 14px;
+.cf-module-library__intro li {
+  border-radius: 999px;
+  background: #f3f5f6;
+  padding: 5px 12px;
+  font-size: 13px;
 }
+.cf-module-library__cards { display: grid; gap: 32px; }
+.cf-module-card { min-width: 0; }
+.cf-module-card__title { margin: 0 0 8px; font-size: 16px; }
+.cf-module-card__frame {
+  border: 1px solid #e4e6e8;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+.cf-module-card__frame .ft-preview-canvas { margin-inline: auto; }
+.cf-module-card__details { margin-top: 6px; color: #565c60; font-size: 13px; }
+.cf-module-card__details summary { padding: 5px 0; cursor: pointer; }
+.cf-module-card__details p { margin: 4px 0 0; max-width: 68ch; }

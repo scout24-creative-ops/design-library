@@ -617,7 +617,48 @@ function slugifyModuleName(value) {
   return value.replace(/[^a-z0-9]+/gi, "-").replace(/^-+|-+$/g, "").replace(/-+/g, "-").toLowerCase();
 }
 
+const CF_MODULE_PRESENTATION = {
+  "logo-centered": ["Zentriertes Logo", ""],
+  "cf-hero-header": ["Hero-Text", "Headline als Basis. Eyebrow, Anrede und Fließtext je nach Mailing ergänzen."],
+  "cf-hero-image": ["Bild oder GIF", "Motiv und Alternativtext wählen. Fließtext und Button bei Bedarf ergänzen."],
+  "fakeform-postcode-no-headline": ["PLZ-Einstieg", "Frage, Feldtext, Button und Hintergrund sind austauschbar. Das Feld verlinkt auf die Zielseite; die Eingabe erfolgt dort."],
+  "hero-fakeform-four-buttons": ["Textbuttons", "Texte und Ziele pro Button anpassen. Zwei Farbvarianten: einfarbig oder abgestufte Grautöne."],
+  "property-tiles": ["Immobilientypen als Kacheln", "Je nach Anwendungsfall eine passende Anzahl Kacheln wählen. Texte und Ziele können sich je Produkt unterscheiden."],
+  "property-tiles-2x2": ["Kacheln im 2×2-Raster", "Vier Auswahlmöglichkeiten in zwei Zeilen. Die Texte und Ziele sind variabel."],
+  "steps-3col": ["Drei Schritte", "Drei Schritte zum Ablauf. Überschrift und Button sind optional."],
+  "benefits-3col": ["Drei Vorteile", "Drei kurze Nutzenargumente mit passenden Icons. Überschrift und Button sind optional."],
+  "cf-signature": ["Signatur und Kontakt", "Zentrierter Abschluss. Grußformel, Porträt und Kontaktangaben je nach Produkt einsetzen; nicht jede Mail braucht eine Signatur."],
+  "footer": ["Marketing-Footer", ""],
+};
+
+function renderCfEmailCollection(item) {
+  const cards = item.entries.map(({ref, label, description}) => {
+    const [title, details] = CF_MODULE_PRESENTATION[ref] || [label, description || ""];
+    return `
+      <article class="cf-module-card" aria-label="${escapeHtml(title)}">
+        <h3 class="cf-module-card__title">${escapeHtml(title)}</h3>
+        <div class="test-module-frame cf-module-card__frame">
+          <div class="test-email-preview" data-email-preview-module="${escapeHtml(ref)}"></div>
+        </div>
+        ${details ? `<details class="cf-module-card__details"><summary>Felder &amp; Varianten</summary><p>${escapeHtml(details)}</p></details>` : ""}
+      </article>`;
+  }).join("");
+  return `<div class="ft-email-library cf-module-library">
+    <header class="cf-module-library__intro">
+      <h2>Ein Baukasten, viele Mailings</h2>
+      <p>Wir kombinieren dieselben Module neu. Texte, Bilder und optionale Felder passen wir ans jeweilige Produkt an.</p>
+      <ol aria-label="Typischer Aufbau einer Mail">
+        <li>Einstieg &amp; Aktion</li>
+        <li>Zusatzinhalt bei Bedarf</li>
+        <li>Abschluss</li>
+      </ol>
+    </header>
+    <section id="email-content-factory" class="cf-module-library__cards" aria-label="E-Mail-Module">${cards}</section>
+  </div>`;
+}
+
 function renderEmailSection(item) {
+  if (item.kind === "emailCollection" && item.id === "content-factory") return renderCfEmailCollection(item);
   if (item.kind === "emailButtons") {
     return `<div class="ft-email-library ft-email-buttons">
       <div class="ft-lp-element-grid ft-lp-element-grid--stack">
