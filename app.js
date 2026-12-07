@@ -618,29 +618,28 @@ function slugifyModuleName(value) {
 }
 
 const CF_MODULE_PRESENTATION = {
-  "logo-centered": ["Zentriertes Logo", ""],
-  "cf-hero-header": ["Hero-Text", "Headline als Basis. Eyebrow, Anrede und Fließtext je nach Mailing ergänzen."],
-  "cf-hero-image": ["Bild oder GIF", "Motiv und Alternativtext wählen. Fließtext und Button bei Bedarf ergänzen."],
-  "fakeform-postcode-no-headline": ["PLZ-Einstieg", "Frage, Feldtext, Button und Hintergrund sind austauschbar. Das Feld verlinkt auf die Zielseite; die Eingabe erfolgt dort."],
-  "hero-fakeform-four-buttons": ["Textbuttons", "Texte und Ziele pro Button anpassen. Zwei Farbvarianten: einfarbig oder abgestufte Grautöne."],
-  "property-tiles": ["Immobilientypen als Kacheln", "Je nach Anwendungsfall eine passende Anzahl Kacheln wählen. Texte und Ziele können sich je Produkt unterscheiden."],
-  "property-tiles-2x2": ["Kacheln im 2×2-Raster", "Vier Auswahlmöglichkeiten in zwei Zeilen. Die Texte und Ziele sind variabel."],
-  "steps-3col": ["Drei Schritte", "Drei Schritte zum Ablauf. Überschrift und Button sind optional."],
-  "benefits-3col": ["Drei Vorteile", "Drei kurze Nutzenargumente mit passenden Icons. Überschrift und Button sind optional."],
-  "cf-signature": ["Signatur und Kontakt", "Zentrierter Abschluss. Grußformel, Porträt und Kontaktangaben je nach Produkt einsetzen; nicht jede Mail braucht eine Signatur."],
-  "footer": ["Marketing-Footer", ""],
+  "logo-centered": "Zentriertes Logo",
+  "cf-hero-header": "Hero-Text",
+  "cf-hero-image": "Bild oder GIF",
+  "fakeform-postcode-no-headline": "PLZ-Einstieg",
+  "hero-fakeform-four-buttons": "Textbuttons",
+  "property-tiles": "Immobilientypen als Kacheln",
+  "property-tiles-2x2": "Kacheln im 2×2-Raster",
+  "steps-3col": "Drei Schritte",
+  "benefits-3col": "Drei Vorteile",
+  "cf-signature": "Signatur und Kontakt",
+  "footer": "Marketing-Footer",
 };
 
 function renderCfEmailCollection(item) {
-  const cards = item.entries.map(({ref, label, description}) => {
-    const [title, details] = CF_MODULE_PRESENTATION[ref] || [label, description || ""];
+  const cards = item.entries.map(({ref, label}) => {
+    const title = CF_MODULE_PRESENTATION[ref] || label;
     return `
       <article class="cf-module-card" aria-label="${escapeHtml(title)}">
         <h3 class="cf-module-card__title">${escapeHtml(title)}</h3>
         <div class="test-module-frame cf-module-card__frame">
           <div class="test-email-preview" data-email-preview-module="${escapeHtml(ref)}"></div>
         </div>
-        ${details ? `<details class="cf-module-card__details"><summary>Felder &amp; Varianten</summary><p>${escapeHtml(details)}</p></details>` : ""}
       </article>`;
   }).join("");
   return `<div class="ft-email-library cf-module-library">
@@ -860,7 +859,8 @@ function bindModuleCopyButtons() {
 function hydrateEmailPreviewScopes() {
   contentRoot.querySelectorAll('.test-email-preview').forEach(host => {
     const name = host.dataset.emailPreviewModule || host.closest('[data-email-button]')?.dataset.emailButton;
-    if (name) mountPreview(host, {channel:'email', module:name});
+    if (name) mountPreview(host, {channel:'email', module:name,
+      ...(host.closest('#email-content-factory') ? {view:'cf'} : {})});
   });
 }
 

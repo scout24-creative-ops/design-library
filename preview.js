@@ -79,6 +79,10 @@ async function start() {
   let lpStyle;
   if (channel === 'email') {
     root.className = 'preview-canvas';
+    if (params.get('view') === 'cf') {
+      root.classList.add('cf-presentation');
+      root.dataset.cfModule = moduleName;
+    }
     root.style.width = `min(100%, ${data.layout.email.containerMaxWidth}px)`;
     root.style.margin = '0 auto';
     styles = [font, './email-preview-styles.css'];

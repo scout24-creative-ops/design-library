@@ -5,6 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Modulvorschau</title>
   <style>html,body{margin:0;padding:0;overflow:hidden}#preview-root{display:flow-root}*{box-sizing:border-box}</style>
+  <style>
+    /* Catalogue-only variants; production email modules and other routes stay intact. */
+    #preview-root.cf-presentation { color: #333333; }
+    #preview-root.cf-presentation :is(h1,h2,h3,h4,p,.contact-link,.ff-entry,.ff-draft-label) { color: #333333; }
+    #preview-root.cf-presentation :is([data-module="hero-fakeform-four-buttons"] .module__inner,.ff-postcode) {
+      background: #ffffff;
+    }
+    #preview-root.cf-presentation[data-cf-module="cf-hero-header"] .module__title {
+      font-size: 28px;
+      line-height: 36px;
+    }
+    #preview-root.cf-presentation[data-cf-module="cf-signature"] .preview-image-placeholder--contact-avatar {
+      position: relative;
+      inset: auto;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+    }
+    #preview-root.cf-presentation[data-cf-module="property-tiles"] .ff-property-draft .module__inner > section:first-of-type:not(.ff-draft-colored) {
+      display: none;
+    }
+    #preview-root.cf-presentation[data-cf-module="property-tiles"] .ff-property-draft .module__inner > section:nth-of-type(2) {
+      margin-top: 0;
+    }
+  </style>
   <script defer src="./content-data.js"></script>
   <script defer src="./lp-module-markup.js"></script>
   <script defer src="./lp-shadow-styles.js"></script>
