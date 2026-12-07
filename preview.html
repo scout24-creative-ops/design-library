@@ -12,6 +12,13 @@
     #preview-root.cf-presentation :is([data-module="hero-fakeform-four-buttons"] .module__inner,.ff-postcode) {
       background: #ffffff;
     }
+    #preview-root.cf-presentation[data-cf-module="hero-fakeform-four-buttons"] .module__inner:not(.ff-gray),
+    #preview-root.cf-presentation[data-cf-module="hero-fakeform-four-buttons"] .module__title {
+      display: none;
+    }
+    #preview-root.cf-presentation[data-cf-module="hero-fakeform-four-buttons"] .fakeform-four-buttons__choices {
+      margin-top: 0;
+    }
     #preview-root.cf-presentation[data-cf-module="cf-hero-header"] .module__title {
       font-size: 28px;
       line-height: 36px;
