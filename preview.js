@@ -95,6 +95,11 @@ async function start() {
   const loading = styles.map(stylesheet);
   if (lpStyle) document.head.appendChild(lpStyle);
   root.innerHTML = markup;
+  if (channel === 'email' && params.get('view') === 'cf' && moduleName === 'fakeform-postcode-no-headline') {
+    // Match the existing CF email field copy without changing the original module or links.
+    const postcodeField = root.querySelector('.ff-postcode .ff-entry');
+    if (postcodeField) postcodeField.textContent = 'Postleitzahl';
+  }
   if (channel === 'email') hydrateEmailServiceProducts();
   if (moduleName === 'accordion') addAccordionPreviewExamples(root);
   if (channel === 'lp') initLpAccordion(root);
