@@ -31,7 +31,7 @@ FOUNDATION_PAGE_SPECS=[
 OMITTED_LP_ELEMENT_IDS={'colors','surfaces','static-inline-svg-diagram'}
 LP_PAGE_SPECS=[
     {'id':'heros','label':'Heros','modules':['hero-bleed-flex','hero-bleed-flex-centered','hero-split']},
-    {'id':'teaser','label':'Teaser','modules':['teaser-2col','teaser-3col','teaser-4col','teaser-split-image-right','teaser-split-image-left','teaser-split-colour-image-right','teaser-split-colour-image-left','pricing-list','choice-card-list','choice-card-expand-list','content-cards-2col','content-cards-3col','card-carousel']},
+    {'id':'teaser','label':'Teaser','modules':['teaser-3col','teaser-4col','teaser-split-image-right','teaser-split-image-left','teaser-split-colour-image-right','teaser-split-colour-image-left','pricing-list','choice-card-list','choice-card-expand-list','content-cards-2col','content-cards-3col','card-carousel']},
     {'id':'process','label':'Steps','modules':['steps-3col','steps-4col']},
     {'id':'benefits','label':'Benefits','modules':['benefits-2col','benefits-3col']},
     {'id':'accordion','label':'Accordion','modules':['accordion']},

@@ -239,7 +239,6 @@ window.designLibraryData = {
           "id": "teaser",
           "label": "Teaser",
           "modules": [
-            "teaser-2col",
             "teaser-3col",
             "teaser-4col",
             "teaser-split-image-right",

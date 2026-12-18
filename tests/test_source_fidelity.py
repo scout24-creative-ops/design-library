@@ -33,7 +33,7 @@ class ContentfulDesignLibrarySyncTest(unittest.TestCase):
         actual=lp.extract_module_markup(lp.SELECTED_LP_MODULE_IDS)
         source=lp.blocks('MODULE')
         self.assertEqual(actual,source)
-        self.assertEqual(34,len(actual))
+        self.assertEqual(33,len(actual))
         self.assertEqual(len(lp.SELECTED_LP_MODULE_IDS),len(set(lp.SELECTED_LP_MODULE_IDS)))
 
     def test_active_component_payloads_are_exact_canonical_markup(self):
@@ -55,7 +55,7 @@ class ContentfulDesignLibrarySyncTest(unittest.TestCase):
         self.assertIn("'sandbox', 'allow-scripts'",app)
         self.assertNotIn('host.attachShadow',app)
         self.assertIn('data.lpStylesheets',(ROOT/'preview.js').read_text())
-        self.assertIn("data.layout[request.channel].referenceViewports[state.previewMode]",app)
+        self.assertIn("data.layout[request.channel].referenceViewports.desktop",app)
         self.assertNotIn('tracking-script.js',app)
 
     def test_preview_module_copy_stays_outside_rendered_markup(self):
@@ -69,7 +69,7 @@ class ContentfulDesignLibrarySyncTest(unittest.TestCase):
         manifest=json.loads(outputs['manifest.json'])
         self.assertEqual({'name','sections','moduleCounts','buildDigest'},set(manifest))
         self.assertEqual(64,len(manifest['buildDigest']))
-        self.assertEqual({'email':42,'lp':34},manifest['moduleCounts'])
+        self.assertEqual({'email':42,'lp':33},manifest['moduleCounts'])
         data=json.loads(outputs['content-data.js'].split(sync.MARKER,1)[1].strip().removesuffix(';'))
         self.assertEqual(data['lpStylesheets'],lp.PUBLIC_STYLESHEETS)
         self.assertEqual(data['lpModuleStylesheets'],lp.MODULE_STYLESHEETS)
