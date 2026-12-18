@@ -33,14 +33,14 @@ class ContentfulDesignLibrarySyncTest(unittest.TestCase):
         actual=lp.extract_module_markup(lp.SELECTED_LP_MODULE_IDS)
         source=lp.blocks('MODULE')
         self.assertEqual(actual,source)
-        self.assertEqual(33,len(actual))
+        self.assertEqual(30,len(actual))
         self.assertEqual(len(lp.SELECTED_LP_MODULE_IDS),len(set(lp.SELECTED_LP_MODULE_IDS)))
 
     def test_active_component_payloads_are_exact_canonical_markup(self):
         elements=lp.build_lp_element_data();canonical=lp.blocks('COMPONENT')
         self.assertEqual(10,len(elements))
         self.assertEqual(set(elements)|lp.OMITTED_LP_ELEMENT_IDS,set(canonical))
-        self.assertEqual({'colors','surfaces','static-inline-svg-diagram'},lp.OMITTED_LP_ELEMENT_IDS)
+        self.assertEqual({'colors','surfaces'},lp.OMITTED_LP_ELEMENT_IDS)
         for key,payload in elements.items():
             self.assertEqual(canonical[key],payload['markup'])
             self.assertEqual(payload['markup'],payload['copyPayload'])
@@ -69,7 +69,7 @@ class ContentfulDesignLibrarySyncTest(unittest.TestCase):
         manifest=json.loads(outputs['manifest.json'])
         self.assertEqual({'name','sections','moduleCounts','buildDigest'},set(manifest))
         self.assertEqual(64,len(manifest['buildDigest']))
-        self.assertEqual({'email':42,'lp':33},manifest['moduleCounts'])
+        self.assertEqual({'email':42,'lp':30},manifest['moduleCounts'])
         data=json.loads(outputs['content-data.js'].split(sync.MARKER,1)[1].strip().removesuffix(';'))
         self.assertEqual(data['lpStylesheets'],lp.PUBLIC_STYLESHEETS)
         self.assertEqual(data['lpModuleStylesheets'],lp.MODULE_STYLESHEETS)

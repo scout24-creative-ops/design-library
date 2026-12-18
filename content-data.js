@@ -239,18 +239,26 @@ window.designLibraryData = {
           "id": "teaser",
           "label": "Teaser",
           "modules": [
-            "teaser-3col",
-            "teaser-4col",
             "teaser-split-image-right",
             "teaser-split-image-left",
+            "teaser-3col",
+            "teaser-4col",
             "teaser-split-colour-image-right",
             "teaser-split-colour-image-left",
-            "pricing-list",
-            "choice-card-list",
-            "choice-card-expand-list",
             "content-cards-2col",
             "content-cards-3col",
             "card-carousel"
+          ],
+          "kind": "lpModules"
+        },
+        {
+          "id": "offers",
+          "label": "Auswahl & Angebote",
+          "modules": [
+            "pricing-list",
+            "choice-card-list",
+            "choice-card-expand-list",
+            "b2b-package-list"
           ],
           "kind": "lpModules"
         },
@@ -323,35 +331,10 @@ window.designLibraryData = {
           "kind": "lpModules"
         },
         {
-          "id": "team-professional",
-          "label": "Team Professional",
-          "modules": [
-            "b2b-package-list"
-          ],
-          "kind": "lpModules"
-        },
-        {
           "id": "action-tiles",
           "label": "Action Tiles",
           "modules": [
             "action-tiles_rle"
-          ],
-          "kind": "lpModules"
-        },
-        {
-          "id": "handbook",
-          "label": "Handbook",
-          "modules": [
-            "handbook-category-card",
-            "handbook-step-media"
-          ],
-          "kind": "lpModules"
-        },
-        {
-          "id": "diagrams",
-          "label": "Diagramme",
-          "modules": [
-            "static-inline-svg-diagram-section"
           ],
           "kind": "lpModules"
         },

@@ -176,7 +176,7 @@ function normalizeRoute(sectionKey, itemId) {
   if (sectionKey === "foundations") sectionKey = "tokens";
   if (sectionKey === "lp" && itemId === "text-lists") sectionKey = "tokens";
   if (sectionKey === "lp" && itemId === "colors") return { section: "tokens", item: "colors" };
-  if (sectionKey === "lp" && itemId === "svg") itemId = "diagrams";
+  if (sectionKey === "lp" && itemId === "team-professional") itemId = "offers";
   if (sectionKey === "lp" && itemId === "steps") itemId = "process";
   if (sectionKey === "home") return { ...DEFAULT_ROUTE };
 

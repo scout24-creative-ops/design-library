@@ -44,15 +44,22 @@ assert.equal(vm.runInContext(`getLpElementVariants('buttons').length`, context),
 for (const [from, expected] of [
   [['lp','text-lists'], ['tokens','text-lists']],
   [['lp','colors'], ['tokens','colors']],
-  [['lp','svg'], ['lp','diagrams']],
+  [['lp','svg'], ['lp','heros']],
+  [['lp','diagrams'], ['lp','heros']],
+  [['lp','handbook'], ['lp','heros']],
+  [['lp','team-professional'], ['lp','offers']],
   [['foundations','text-lists'], ['tokens','text-lists']],
 ]) {
   const result = vm.runInContext(`normalizeRoute(...${JSON.stringify(from)})`, context);
   assert.deepEqual([result.section,result.item], expected);
 }
 const sections = context.window.designLibraryData.sections;
+const offers = sections.lp.items.find(item => item.id === 'offers');
+assert.equal(offers.label, 'Auswahl & Angebote');
+assert.equal(offers.modules.join(','), 'pricing-list,choice-card-list,choice-card-expand-list,b2b-package-list');
+assert.ok(!sections.lp.items.find(item => item.id === 'teaser').modules.some(id => offers.modules.includes(id)));
 assert.deepEqual(Object.values(sections).map(section => section.label), ['E-Mail','Landing Page','Foundations']);
-for (const id of ['text-lists','colors','svg']) assert.ok(!sections.lp.items.some(item => item.id === id));
+for (const id of ['text-lists','colors','svg','diagrams','handbook','team-professional']) assert.ok(!sections.lp.items.some(item => item.id === id));
 assert.equal(sections.tokens.items.filter(item => item.id === 'text-lists').length, 1);
 for (const section of ['home','agents','learning','missing']) {
   assert.equal(vm.runInContext(`normalizeRoute(${JSON.stringify(section)},'x').section`,context),'email');

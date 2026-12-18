@@ -28,33 +28,19 @@ FOUNDATION_PAGE_SPECS=[
 ]
 # These duplicate categories were explicitly removed from the Library. The
 # canonical Builder components remain untouched and are checked below.
-OMITTED_LP_ELEMENT_IDS={'colors','surfaces','static-inline-svg-diagram'}
-LP_PAGE_SPECS=[
-    {'id':'heros','label':'Heros','modules':['hero-bleed-flex','hero-bleed-flex-centered','hero-split']},
-    {'id':'teaser','label':'Teaser','modules':['teaser-3col','teaser-4col','teaser-split-image-right','teaser-split-image-left','teaser-split-colour-image-right','teaser-split-colour-image-left','pricing-list','choice-card-list','choice-card-expand-list','content-cards-2col','content-cards-3col','card-carousel']},
-    {'id':'process','label':'Steps','modules':['steps-3col','steps-4col']},
-    {'id':'benefits','label':'Benefits','modules':['benefits-2col','benefits-3col']},
-    {'id':'accordion','label':'Accordion','modules':['accordion']},
-    {'id':'counter','label':'Counter','modules':['counter-animated']},
-    {'id':'video','label':'Video','modules':['video--youtube']},
-    {'id':'callouts','label':'Callouts','modules':['callout--base','callout--illu','callout--expert']},
-    {'id':'service-tiles','label':'Service Tiles','modules':['servicetiles']},
-    {'id':'tables','label':'Tables','modules':['product-comparison-table']},
-    {'id':'team-professional','label':'Team Professional','modules':['b2b-package-list']},
-    {'id':'action-tiles','label':'Action Tiles','modules':['action-tiles_rle']},
-    {'id':'handbook','label':'Handbook','modules':['handbook-category-card','handbook-step-media']},
-    {'id':'diagrams','label':'Diagramme','modules':['static-inline-svg-diagram-section']},
-    {'id':'sticky-footer','label':'Sticky Footer','modules':['lp-sticky-footer']},
-    {'id':'buttons-links','label':'Buttons & Links','modules':[], 'elementGroups':[
-        {'label':'Buttons & Links','layout':'stack','elements':['buttons','chevron-link']}]},
-]
+OMITTED_LP_ELEMENT_IDS={'colors','surfaces'}
+# Page order and labels come from the same catalogue used by the Builder.
+LP_PAGE_SPECS=[]
 SELECTED_LP_MODULE_IDS=[m for p in LP_PAGE_SPECS for m in p['modules']]
 SELECTED_LP_ELEMENT_IDS=[e for p in LP_PAGE_SPECS+FOUNDATION_PAGE_SPECS for g in p.get('elementGroups',[]) for e in g['elements']]
 
 
 def configure_source(lp_dir,tokens_path):
-    global LP_DIR,TOKENS_PATH
+    global LP_DIR,TOKENS_PATH,LP_PAGE_SPECS,SELECTED_LP_MODULE_IDS,SELECTED_LP_ELEMENT_IDS
     LP_DIR=Path(lp_dir);TOKENS_PATH=Path(tokens_path)
+    LP_PAGE_SPECS=json.loads((LP_DIR/'modules/navigation.json').read_text())
+    SELECTED_LP_MODULE_IDS=[m for p in LP_PAGE_SPECS for m in p['modules']]
+    SELECTED_LP_ELEMENT_IDS=[e for p in LP_PAGE_SPECS+FOUNDATION_PAGE_SPECS for g in p.get('elementGroups',[]) for e in g['elements']]
 
 
 def blocks(kind):
